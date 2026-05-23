@@ -1,0 +1,330 @@
+{
+  "perceptron_digits": [
+    {
+      "training_percent": 10,
+      "mean_train_time": 0.0052645206451416016,
+      "mean_error": 0.255,
+      "std_error": 0.033136083051561814,
+      "mean_accuracy": 0.7449999999999999,
+      "std_accuracy": 0.033136083051561814
+    },
+    {
+      "training_percent": 20,
+      "mean_train_time": 0.010787439346313477,
+      "mean_error": 0.24219999999999997,
+      "std_error": 0.02678357705759261,
+      "mean_accuracy": 0.7577999999999999,
+      "std_accuracy": 0.02678357705759261
+    },
+    {
+      "training_percent": 30,
+      "mean_train_time": 0.015813398361206054,
+      "mean_error": 0.252,
+      "std_error": 0.03110626946453081,
+      "mean_accuracy": 0.748,
+      "std_accuracy": 0.03110626946453081
+    },
+    {
+      "training_percent": 40,
+      "mean_train_time": 0.021178531646728515,
+      "mean_error": 0.20699999999999993,
+      "std_error": 0.01297690255800668,
+      "mean_accuracy": 0.7929999999999999,
+      "std_accuracy": 0.01297690255800668
+    },
+    {
+      "training_percent": 50,
+      "mean_train_time": 0.025975894927978516,
+      "mean_error": 0.23079999999999998,
+      "std_error": 0.03143501232702159,
+      "mean_accuracy": 0.7692,
+      "std_accuracy": 0.031435012327021596
+    },
+    {
+      "training_percent": 60,
+      "mean_train_time": 0.031291866302490236,
+      "mean_error": 0.21559999999999996,
+      "std_error": 0.018271288952890014,
+      "mean_accuracy": 0.7844000000000001,
+      "std_accuracy": 0.018271288952890014
+    },
+    {
+      "training_percent": 70,
+      "mean_train_time": 0.03626375198364258,
+      "mean_error": 0.20839999999999997,
+      "std_error": 0.018423897524682438,
+      "mean_accuracy": 0.7915999999999999,
+      "std_accuracy": 0.018423897524682438
+    },
+    {
+      "training_percent": 80,
+      "mean_train_time": 0.041413402557373045,
+      "mean_error": 0.19499999999999998,
+      "std_error": 0.008944271909999142,
+      "mean_accuracy": 0.805,
+      "std_accuracy": 0.008944271909999142
+    },
+    {
+      "training_percent": 90,
+      "mean_train_time": 0.04637751579284668,
+      "mean_error": 0.2102,
+      "std_error": 0.030426304409178578,
+      "mean_accuracy": 0.7898000000000001,
+      "std_accuracy": 0.030426304409178574
+    },
+    {
+      "training_percent": 100,
+      "mean_train_time": 0.05191826820373535,
+      "mean_error": 0.2226,
+      "std_error": 0.03554490118146343,
+      "mean_accuracy": 0.7773999999999999,
+      "std_accuracy": 0.03554490118146343
+    }
+  ],
+  "perceptron_faces": [
+    {
+      "training_percent": 10,
+      "mean_train_time": 0.0006233692169189453,
+      "mean_error": 0.284,
+      "std_error": 0.0637495098020369,
+      "mean_accuracy": 0.716,
+      "std_accuracy": 0.0637495098020369
+    },
+    {
+      "training_percent": 20,
+      "mean_train_time": 0.0012217044830322265,
+      "mean_error": 0.21733333333333332,
+      "std_error": 0.03362538723444932,
+      "mean_accuracy": 0.7826666666666667,
+      "std_accuracy": 0.03362538723444933
+    },
+    {
+      "training_percent": 30,
+      "mean_train_time": 0.001901531219482422,
+      "mean_error": 0.21333333333333332,
+      "std_error": 0.03319973226130327,
+      "mean_accuracy": 0.7866666666666667,
+      "std_accuracy": 0.03319973226130327
+    },
+    {
+      "training_percent": 40,
+      "mean_train_time": 0.0024970531463623046,
+      "mean_error": 0.16799999999999998,
+      "std_error": 0.04074855143982967,
+      "mean_accuracy": 0.8320000000000001,
+      "std_accuracy": 0.04074855143982967
+    },
+    {
+      "training_percent": 50,
+      "mean_train_time": 0.0031770706176757813,
+      "mean_error": 0.172,
+      "std_error": 0.035377331097124265,
+      "mean_accuracy": 0.828,
+      "std_accuracy": 0.035377331097124265
+    },
+    {
+      "training_percent": 60,
+      "mean_train_time": 0.0038900852203369142,
+      "mean_error": 0.15599999999999997,
+      "std_error": 0.04414118761932494,
+      "mean_accuracy": 0.844,
+      "std_accuracy": 0.04414118761932494
+    },
+    {
+      "training_percent": 70,
+      "mean_train_time": 0.004599285125732422,
+      "mean_error": 0.16133333333333333,
+      "std_error": 0.013597385369580764,
+      "mean_accuracy": 0.8386666666666667,
+      "std_accuracy": 0.013597385369580764
+    },
+    {
+      "training_percent": 80,
+      "mean_train_time": 0.005034875869750976,
+      "mean_error": 0.16266666666666668,
+      "std_error": 0.05309948733797299,
+      "mean_accuracy": 0.8373333333333333,
+      "std_accuracy": 0.05309948733797299
+    },
+    {
+      "training_percent": 90,
+      "mean_train_time": 0.00565190315246582,
+      "mean_error": 0.15066666666666667,
+      "std_error": 0.012364824660660939,
+      "mean_accuracy": 0.8493333333333334,
+      "std_accuracy": 0.012364824660660939
+    },
+    {
+      "training_percent": 100,
+      "mean_train_time": 0.006307077407836914,
+      "mean_error": 0.132,
+      "std_error": 0.01146976702272349,
+      "mean_accuracy": 0.868,
+      "std_accuracy": 0.01146976702272349
+    }
+  ],
+  "scratch_digits": [
+    {
+      "training_percent": 10,
+      "mean_train_time": 0.08816666603088379,
+      "mean_error": 0.28580000000000005,
+      "std_error": 0.012528367810692671,
+      "mean_accuracy": 0.7142,
+      "std_accuracy": 0.012528367810692671
+    },
+    {
+      "training_percent": 20,
+      "mean_train_time": 0.17458138465881348,
+      "mean_error": 0.19939999999999997,
+      "std_error": 0.008039900496896719,
+      "mean_accuracy": 0.8006,
+      "std_accuracy": 0.008039900496896719
+    },
+    {
+      "training_percent": 30,
+      "mean_train_time": 0.2749159336090088,
+      "mean_error": 0.16960000000000003,
+      "std_error": 0.005314132102234574,
+      "mean_accuracy": 0.8304,
+      "std_accuracy": 0.005314132102234574
+    },
+    {
+      "training_percent": 40,
+      "mean_train_time": 0.3586554527282715,
+      "mean_error": 0.15860000000000002,
+      "std_error": 0.0024166091947189165,
+      "mean_accuracy": 0.8413999999999999,
+      "std_accuracy": 0.0024166091947189165
+    },
+    {
+      "training_percent": 50,
+      "mean_train_time": 0.48357081413269043,
+      "mean_error": 0.15440000000000004,
+      "std_error": 0.007578918128598573,
+      "mean_accuracy": 0.8455999999999999,
+      "std_accuracy": 0.007578918128598573
+    },
+    {
+      "training_percent": 60,
+      "mean_train_time": 0.5392196655273438,
+      "mean_error": 0.14780000000000001,
+      "std_error": 0.005528109984434107,
+      "mean_accuracy": 0.8522000000000001,
+      "std_accuracy": 0.005528109984434106
+    },
+    {
+      "training_percent": 70,
+      "mean_train_time": 0.6265841960906983,
+      "mean_error": 0.14220000000000002,
+      "std_error": 0.002993325909419156,
+      "mean_accuracy": 0.8577999999999999,
+      "std_accuracy": 0.0029933259094191557
+    },
+    {
+      "training_percent": 80,
+      "mean_train_time": 0.7019430637359619,
+      "mean_error": 0.14,
+      "std_error": 0.008294576541331096,
+      "mean_accuracy": 0.86,
+      "std_accuracy": 0.008294576541331096
+    },
+    {
+      "training_percent": 90,
+      "mean_train_time": 0.8054527759552002,
+      "mean_error": 0.132,
+      "std_error": 0.0034058772731852833,
+      "mean_accuracy": 0.868,
+      "std_accuracy": 0.0034058772731852833
+    },
+    {
+      "training_percent": 100,
+      "mean_train_time": 0.9102695941925049,
+      "mean_error": 0.13340000000000002,
+      "std_error": 0.007914543574963758,
+      "mean_accuracy": 0.8666,
+      "std_accuracy": 0.007914543574963758
+    }
+  ],
+  "scratch_faces": [
+    {
+      "training_percent": 10,
+      "mean_train_time": 0.04495534896850586,
+      "mean_error": 0.44666666666666666,
+      "std_error": 0.0214993539954628,
+      "mean_accuracy": 0.5533333333333333,
+      "std_accuracy": 0.0214993539954628
+    },
+    {
+      "training_percent": 20,
+      "mean_train_time": 0.0630521297454834,
+      "mean_error": 0.3466666666666667,
+      "std_error": 0.040661201818605094,
+      "mean_accuracy": 0.6533333333333333,
+      "std_accuracy": 0.040661201818605094
+    },
+    {
+      "training_percent": 30,
+      "mean_train_time": 0.09453468322753907,
+      "mean_error": 0.26400000000000007,
+      "std_error": 0.02091251618847751,
+      "mean_accuracy": 0.736,
+      "std_accuracy": 0.02091251618847751
+    },
+    {
+      "training_percent": 40,
+      "mean_train_time": 0.15968399047851561,
+      "mean_error": 0.20666666666666664,
+      "std_error": 0.015202339001321839,
+      "mean_accuracy": 0.7933333333333333,
+      "std_accuracy": 0.01520233900132184
+    },
+    {
+      "training_percent": 50,
+      "mean_train_time": 0.16016077995300293,
+      "mean_error": 0.17466666666666664,
+      "std_error": 0.03303869784897032,
+      "mean_accuracy": 0.8253333333333334,
+      "std_accuracy": 0.03303869784897032
+    },
+    {
+      "training_percent": 60,
+      "mean_train_time": 0.1791599750518799,
+      "mean_error": 0.15599999999999997,
+      "std_error": 0.012364824660660939,
+      "mean_accuracy": 0.8440000000000001,
+      "std_accuracy": 0.012364824660660937
+    },
+    {
+      "training_percent": 70,
+      "mean_train_time": 0.21826915740966796,
+      "mean_error": 0.15199999999999997,
+      "std_error": 0.03941798799758529,
+      "mean_accuracy": 0.8480000000000001,
+      "std_accuracy": 0.03941798799758529
+    },
+    {
+      "training_percent": 80,
+      "mean_train_time": 0.25970282554626467,
+      "mean_error": 0.11866666666666666,
+      "std_error": 0.03780652501002087,
+      "mean_accuracy": 0.8813333333333333,
+      "std_accuracy": 0.03780652501002087
+    },
+    {
+      "training_percent": 90,
+      "mean_train_time": 0.31416888236999513,
+      "mean_error": 0.11466666666666665,
+      "std_error": 0.016546231527987787,
+      "mean_accuracy": 0.8853333333333333,
+      "std_accuracy": 0.016546231527987787
+    },
+    {
+      "training_percent": 100,
+      "mean_train_time": 0.30615410804748533,
+      "mean_error": 0.10933333333333332,
+      "std_error": 0.009977753031397195,
+      "mean_accuracy": 0.8906666666666666,
+      "std_accuracy": 0.009977753031397193
+    }
+  ]
+}
