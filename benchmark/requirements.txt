@@ -1,0 +1,11 @@
+# CPU benchmark environment (pinned to the versions that produced results/).
+# PyTorch: install the CPU wheel first, e.g.
+#   pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cpu
+numpy==2.5.3
+pandas==3.0.6
+matplotlib==3.11.2
+pyyaml==6.0.3
+onnx==1.23.0
+onnxruntime==1.30.0
+tensorflow-cpu==2.21.0
+pytest==9.1.1

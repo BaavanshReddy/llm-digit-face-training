@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nnbench"
+version = "0.1.0"
+description = "Framework-parity and training/inference benchmark for the from-scratch digit and face networks"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+nnbench = "nnbench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning", "ignore::UserWarning"]
+markers = [
+  "slow: multi-process or TensorFlow tests (still CPU-only)",
+  "cuda: needs a CUDA GPU (skipped automatically when none is detected)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# Markdown/table templates and result-record literals read better unwrapped.
+"src/nnbench/report.py" = ["E501"]
+"src/nnbench/bench.py" = ["E501"]

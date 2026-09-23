@@ -4,3 +4,8 @@ __pycache__/
 .env
 venv/
 *.zip
+
+# benchmark
+benchmark/results/smoke/
+*.egg-info/
+.pytest_cache/
