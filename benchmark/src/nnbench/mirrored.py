@@ -79,9 +79,9 @@ def run(dataset: str, replicas: int, epochs: int | None, train_n: int | None, fl
         "mirrored_test_accuracy": keras_model.accuracy(mirrored, ds.test.x, ds.test.y),
         "single_device_test_accuracy": keras_model.accuracy(single, ds.test.x, ds.test.y),
         "max_abs_weight_diff_vs_single_device": max(float(np.abs(wm[k] - ws[k]).max()) for k in wm),
-        "note": "logical CPU devices on one host: exercises the strategy, not GPU scaling"
+        "note": "Logical CPU devices on one host: exercises the strategy, not GPU scaling"
         if kind == "logical-cpu"
-        else "physical GPUs",
+        else "Physical GPUs",
     }
 
 

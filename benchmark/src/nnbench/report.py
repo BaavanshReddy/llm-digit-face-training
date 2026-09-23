@@ -214,7 +214,7 @@ def markdown(results: dict[str, Any], summary: list[dict[str, Any]]) -> str:
         "Batch throughput (rows per second):",
         "",
         "| Dataset | Backend | "
-        + " | ".join(f"batch {b}" for b in results["profile_settings"]["batch_sizes"])
+        + " | ".join(f"batch={b}" for b in results["profile_settings"]["batch_sizes"])
         + " |",
         "|---|---|" + "---|" * len(results["profile_settings"]["batch_sizes"]),
     ]
@@ -238,7 +238,7 @@ def markdown(results: dict[str, Any], summary: list[dict[str, Any]]) -> str:
         "Concurrent single-record requests (requests per second, threads in one process):",
         "",
         "| Dataset | Backend | "
-        + " | ".join(f"{t} threads" for t in results["profile_settings"]["concurrency"])
+        + " | ".join(f"threads={t}" for t in results["profile_settings"]["concurrency"])
         + " |",
         "|---|---|" + "---|" * len(results["profile_settings"]["concurrency"]),
     ]

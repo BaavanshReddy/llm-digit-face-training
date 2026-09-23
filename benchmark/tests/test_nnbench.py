@@ -260,7 +260,7 @@ def test_tf_mirrored_strategy_logical_cpus(tmp_path):
     res = json.loads(out.read_text())
     assert res["num_replicas_in_sync"] == 2
     if res["device_kind"] == "logical-cpu":
-        assert "not GPU scaling" in res["note"]
+        assert "not GPU scaling" in res["note"] and res["note"][0].isupper()
     assert res["max_abs_weight_diff_vs_single_device"] < TOL
 
 

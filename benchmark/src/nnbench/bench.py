@@ -315,7 +315,7 @@ def ddp(prof: dict[str, Any]) -> dict[str, Any]:
     for x in r["ranks"]:
         x.pop("epoch_times", None)
     r["note"] = (
-        "separate processes with gloo all-reduce on one CPU host: validates DDP code and gradient "
+        "Separate processes with gloo all-reduce on one CPU host: validates DDP code and gradient "
         "sync; not multi-GPU training"
         if r["backend"] == "gloo"
         else "NCCL on CUDA devices"
