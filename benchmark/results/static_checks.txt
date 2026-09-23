@@ -1,0 +1,6 @@
+Static checks run on commit after b8f9da8 (2026-09-23):
+- ruff check benchmark/src benchmark/tests: All checks passed
+- actionlint .github/workflows/benchmark-smoke.yml: exit 0
+- hadolint benchmark/Dockerfile: exit 0 (DL3006 suppressed: the base image tag comes from a build arg)
+Not run: docker build of benchmark/Dockerfile (download.pytorch.org unreachable from the build
+environment) and the GitHub Actions workflow on GitHub runners.

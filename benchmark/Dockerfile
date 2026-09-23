@@ -2,6 +2,7 @@
 #   docker build -f benchmark/Dockerfile -t nnbench:cpu .
 #   docker run --rm -v "$PWD/benchmark/results:/app/benchmark/results" nnbench:cpu run --profile smoke
 ARG BASE_IMAGE=python:3.12-slim
+# hadolint ignore=DL3006
 FROM ${BASE_IMAGE}
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 TF_CPP_MIN_LOG_LEVEL=2
