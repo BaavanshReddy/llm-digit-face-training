@@ -303,6 +303,7 @@ def ddp(prof: dict[str, Any]) -> dict[str, Any]:
             r64.pop("state_dict"), single64.model
         ),
         "all_ranks_identical": r64["all_ranks_identical"],
+        "launch_attempts": r64["launch_attempts"],
     }
     # full-size float32 run for timing and accuracy
     cfg = tt.TrainConfig.from_original("digits", hp, train_n=prof["train_n"])

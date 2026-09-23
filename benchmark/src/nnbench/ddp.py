@@ -18,8 +18,6 @@ import argparse
 import dataclasses
 import hashlib
 import json
-import os
-import socket
 import tempfile
 import time
 from pathlib import Path
@@ -33,12 +31,6 @@ from torch.nn.parallel import DistributedDataParallel as DDP
 
 from nnbench import data
 from nnbench.torch_train import TrainConfig, accuracy, train
-
-
-def _free_port() -> int:
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        return int(s.getsockname()[1])
 
 
 def choose_backend(world_size: int, requested: str = "auto") -> str:
@@ -61,11 +53,16 @@ def _param_digest(model: torch.nn.Module) -> str:
 
 
 def _worker(
-    rank: int, world_size: int, backend: str, port: int, cfg_dict: dict[str, Any], out_dir: str
+    rank: int, world_size: int, backend: str, cfg_dict: dict[str, Any], out_dir: str
 ) -> None:
-    os.environ["MASTER_ADDR"], os.environ["MASTER_PORT"] = "127.0.0.1", str(port)
     torch.set_num_threads(1)  # one intra-op thread per process so ranks do not oversubscribe
-    dist.init_process_group(backend, rank=rank, world_size=world_size)
+    # File-based rendezvous in a private temp dir: no TCP port to race for on a shared host.
+    dist.init_process_group(
+        backend,
+        init_method=f"file://{Path(out_dir) / 'rendezvous'}",
+        rank=rank,
+        world_size=world_size,
+    )
     try:
         cfg = TrainConfig(**cfg_dict)
         if backend == "nccl":
@@ -97,28 +94,47 @@ def _worker(
             record["test_accuracy"] = accuracy(res.model.cpu(), ds.test.x, ds.test.y, cfg.dtype)
             torch.save(res.model.cpu().state_dict(), Path(out_dir) / "rank0_state.pt")
         (Path(out_dir) / f"rank{rank}.json").write_text(json.dumps(record))
+        # Every rank waits here so no rank tears down gloo connections while another rank is
+        # still using them (an early teardown can abort the peer process).
+        dist.barrier()
     finally:
         dist.destroy_process_group()
 
 
-def run(cfg: TrainConfig, world_size: int = 2, backend: str = "auto") -> dict[str, Any]:
+def run(
+    cfg: TrainConfig, world_size: int = 2, backend: str = "auto", max_attempts: int = 2
+) -> dict[str, Any]:
     backend = choose_backend(world_size, backend)
     if cfg.batch_size % world_size:
         raise ValueError("global batch size must divide evenly across ranks")
     per_rank = dataclasses.replace(
         cfg, batch_size=cfg.batch_size // world_size, checkpoint_dir=None
     )
-    with tempfile.TemporaryDirectory() as tmp:
-        t0 = time.perf_counter()
-        mp.spawn(
-            _worker,
-            args=(world_size, backend, _free_port(), dataclasses.asdict(per_rank), tmp),
-            nprocs=world_size,
-            join=True,
-        )
-        wall = time.perf_counter() - t0
-        ranks = [json.loads((Path(tmp) / f"rank{r}.json").read_text()) for r in range(world_size)]
-        state = torch.load(Path(tmp) / "rank0_state.pt", weights_only=True)
+    failures: list[str] = []
+    for attempt in range(1, max_attempts + 1):
+        with tempfile.TemporaryDirectory() as tmp:
+            t0 = time.perf_counter()
+            try:
+                mp.spawn(
+                    _worker,
+                    args=(world_size, backend, dataclasses.asdict(per_rank), tmp),
+                    nprocs=world_size,
+                    join=True,
+                )
+            except mp.ProcessExitedException as exc:
+                # A rank killed by a signal (observed rarely under pytest on a 2-vCPU host as a
+                # native abort at process start-up) is relaunched from scratch; the failure is
+                # recorded in the result, never hidden.
+                failures.append(str(exc))
+                if attempt == max_attempts:
+                    raise
+                continue
+            wall = time.perf_counter() - t0
+            ranks = [
+                json.loads((Path(tmp) / f"rank{r}.json").read_text()) for r in range(world_size)
+            ]
+            state = torch.load(Path(tmp) / "rank0_state.pt", weights_only=True)
+            break
     return {
         "backend": backend,
         "world_size": world_size,
@@ -129,6 +145,8 @@ def run(cfg: TrainConfig, world_size: int = 2, backend: str = "auto") -> dict[st
         "ranks": ranks,
         "all_ranks_identical": all(r["all_ranks_identical"] for r in ranks),
         "test_accuracy": ranks[0]["test_accuracy"],
+        "launch_attempts": len(failures) + 1,
+        "failed_attempts": failures,
         "state_dict": state,
     }
 

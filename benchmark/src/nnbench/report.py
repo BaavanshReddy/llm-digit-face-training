@@ -181,7 +181,8 @@ def markdown(results: dict[str, Any], summary: list[dict[str, Any]]) -> str:
         "## Distributed runs (CPU only)",
         "",
         f"- PyTorch DDP, backend {dd['run']['backend']}, {dd['run']['world_size']} processes: test accuracy {dd['run']['test_accuracy']:.4f}; "
-        f"per-rank training time {', '.join(f'{s:.1f}' for s in dd['run']['rank_train_seconds'])} s vs single process {dd['run']['single_process_train_seconds']:.1f} s. {dd['run']['note']}.",
+        f"per-rank training time {', '.join(f'{s:.1f}' for s in dd['run']['rank_train_seconds'])} s vs single process {dd['run']['single_process_train_seconds']:.1f} s. {dd['run']['note']}. "
+        f"Launch attempts: {dd['run']['launch_attempts']} (timed run), {dd['exactness_float64']['launch_attempts']} (exactness run).",
         f"- TF MirroredStrategy, {mi['run']['num_replicas_in_sync']} replicas on {mi['run']['device_kind']}: test accuracy {mi['run']['mirrored_test_accuracy']:.4f}; "
         f"{mi['run']['mirrored_train_seconds']:.1f} s vs single device {mi['run']['single_device_train_seconds']:.1f} s. {mi['run']['note']}.",
         "",
