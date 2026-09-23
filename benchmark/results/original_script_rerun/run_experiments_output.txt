@@ -1,0 +1,83 @@
+loading digit data...
+  train (5000, 784) test (1000, 784)
+loading face data...
+  train (451, 4200) test (150, 4200)
+
+======= DIGITS =======
+perceptron on digits
+  10%  acc 0.724 +/- 0.015  time 0.05s
+  20%  acc 0.761 +/- 0.021  time 0.12s
+  30%  acc 0.776 +/- 0.027  time 0.16s
+  40%  acc 0.802 +/- 0.016  time 0.23s
+  50%  acc 0.774 +/- 0.010  time 0.27s
+  60%  acc 0.783 +/- 0.018  time 0.34s
+  70%  acc 0.774 +/- 0.032  time 0.37s
+  80%  acc 0.785 +/- 0.017  time 0.45s
+  90%  acc 0.792 +/- 0.027  time 0.50s
+  100%  acc 0.796 +/- 0.024  time 0.55s
+scratch neural net on digits
+  10%  acc 0.733 +/- 0.047  time 0.12s
+  20%  acc 0.816 +/- 0.018  time 0.23s
+  30%  acc 0.845 +/- 0.003  time 0.36s
+  40%  acc 0.859 +/- 0.008  time 0.47s
+  50%  acc 0.867 +/- 0.009  time 0.59s
+  60%  acc 0.884 +/- 0.003  time 0.70s
+  70%  acc 0.890 +/- 0.005  time 0.85s
+  80%  acc 0.890 +/- 0.005  time 0.96s
+  90%  acc 0.894 +/- 0.005  time 1.07s
+  100%  acc 0.901 +/- 0.006  time 1.22s
+pytorch neural net on digits
+  10%  acc 0.722 +/- 0.026  time 0.70s
+  20%  acc 0.776 +/- 0.042  time 0.42s
+  30%  acc 0.834 +/- 0.005  time 0.66s
+  40%  acc 0.853 +/- 0.003  time 0.83s
+  50%  acc 0.869 +/- 0.005  time 1.14s
+  60%  acc 0.875 +/- 0.005  time 1.25s
+  70%  acc 0.886 +/- 0.003  time 1.42s
+  80%  acc 0.885 +/- 0.008  time 1.64s
+  90%  acc 0.889 +/- 0.005  time 1.82s
+  100%  acc 0.898 +/- 0.004  time 2.10s
+
+======= FACES =======
+perceptron on faces
+  10%  acc 0.753 +/- 0.017  time 0.00s
+  20%  acc 0.803 +/- 0.030  time 0.01s
+  30%  acc 0.831 +/- 0.030  time 0.01s
+  40%  acc 0.821 +/- 0.025  time 0.01s
+  50%  acc 0.835 +/- 0.026  time 0.01s
+  60%  acc 0.843 +/- 0.026  time 0.02s
+  70%  acc 0.871 +/- 0.018  time 0.02s
+  80%  acc 0.851 +/- 0.017  time 0.02s
+  90%  acc 0.875 +/- 0.011  time 0.02s
+  100%  acc 0.877 +/- 0.012  time 0.03s
+scratch neural net on faces
+  10%  acc 0.685 +/- 0.053  time 0.11s
+  20%  acc 0.773 +/- 0.023  time 0.20s
+  30%  acc 0.809 +/- 0.015  time 0.30s
+  40%  acc 0.827 +/- 0.032  time 0.41s
+  50%  acc 0.863 +/- 0.018  time 0.53s
+  60%  acc 0.856 +/- 0.007  time 0.64s
+  70%  acc 0.883 +/- 0.014  time 0.84s
+  80%  acc 0.875 +/- 0.005  time 0.88s
+  90%  acc 0.899 +/- 0.013  time 1.39s
+  100%  acc 0.904 +/- 0.012  time 1.50s
+pytorch neural net on faces
+  10%  acc 0.760 +/- 0.026  time 0.09s
+  20%  acc 0.831 +/- 0.025  time 0.17s
+  30%  acc 0.861 +/- 0.014  time 0.21s
+  40%  acc 0.860 +/- 0.012  time 0.30s
+  50%  acc 0.889 +/- 0.016  time 0.36s
+  60%  acc 0.875 +/- 0.013  time 0.42s
+  70%  acc 0.901 +/- 0.017  time 0.53s
+  80%  acc 0.897 +/- 0.014  time 0.61s
+  90%  acc 0.909 +/- 0.016  time 0.63s
+  100%  acc 0.907 +/- 0.006  time 0.71s
+saved results.json
+
+making plots...
+saved ../results/digits_accuracy.png
+saved ../results/digits_time.png
+saved ../results/faces_accuracy.png
+saved ../results/faces_time.png
+
+DONE.

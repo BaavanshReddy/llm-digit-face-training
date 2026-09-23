@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /home/claude/nnbench-venv/bin/python
+rootdir: /home/claude/neural-net-from-scratch/benchmark
+configfile: pyproject.toml
+collecting ... collected 22 items
+
+tests/test_nnbench.py::test_shared_preprocessing_uses_original_loader_and_official_splits PASSED [  4%]
+tests/test_nnbench.py::test_split_fingerprints_are_stable PASSED         [  9%]
+tests/test_nnbench.py::test_original_code_and_results_are_untouched PASSED [ 13%]
+tests/test_nnbench.py::test_epoch_permutations_reproduce_original_shuffle PASSED [ 18%]
+tests/test_nnbench.py::test_pytorch_autograd_matches_numpy_manual_backprop PASSED [ 22%]
+tests/test_nnbench.py::test_gradient_accumulation_equals_larger_batch PASSED [ 27%]
+tests/test_nnbench.py::test_accumulation_groups_handle_short_tail PASSED [ 31%]
+tests/test_nnbench.py::test_dataloader_workers_do_not_change_results PASSED [ 36%]
+tests/test_nnbench.py::test_dataloader_pin_memory_only_on_cuda PASSED    [ 40%]
+tests/test_nnbench.py::test_cpu_bf16_autocast_trains PASSED              [ 45%]
+tests/test_nnbench.py::test_fp16_requires_cuda PASSED                    [ 50%]
+tests/test_nnbench.py::test_cuda_fp16_autocast_with_grad_scaler SKIPPED  [ 54%]
+tests/test_nnbench.py::test_checkpoint_resume_is_bitwise_identical PASSED [ 59%]
+tests/test_nnbench.py::test_resume_refuses_a_different_config PASSED     [ 63%]
+tests/test_nnbench.py::test_ddp_gloo_two_processes_matches_single_process PASSED [ 68%]
+tests/test_nnbench.py::test_ddp_backend_selection_never_claims_nccl_without_gpus PASSED [ 72%]
+tests/test_nnbench.py::test_tf_mirrored_strategy_logical_cpus PASSED     [ 77%]
+tests/test_nnbench.py::test_keras_matches_numpy_in_float64 PASSED        [ 81%]
+tests/test_nnbench.py::test_onnx_export_and_runtime_parity PASSED        [ 86%]
+tests/test_nnbench.py::test_environment_capture_reports_detected_hardware_only PASSED [ 90%]
+tests/test_nnbench.py::test_execution_status_marks_gpu_paths_not_executed_without_gpu PASSED [ 95%]
+tests/test_nnbench.py::test_smoke_profile_writes_machine_readable_results PASSED [100%]
+
+- generated xml file: /home/claude/neural-net-from-scratch/benchmark/results/pytest_junit.xml -
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_nnbench.py:183: no CUDA device detected
+======================== 21 passed, 1 skipped in 41.62s ========================

@@ -1,0 +1,1904 @@
+{
+  "schema_version": 1,
+  "profile": "full",
+  "started_at": "2026-09-23T01:41:47+00:00",
+  "finished_at": "2026-09-23T01:45:49+00:00",
+  "total_seconds": 242.12247529500019,
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.44-fc-v37-x86_64-with-glibc2.39",
+    "hardware": {
+      "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+      "logical_cpus": 2,
+      "memory_gb": 7.84,
+      "cpu_bf16_support": {
+        "avx512_bf16": true,
+        "amx_bf16": true
+      },
+      "cuda_available": false,
+      "cuda_device_count": 0,
+      "cuda_devices": [],
+      "nccl_available": true,
+      "tf_gpus": [],
+      "torch_cuda_build": "13.0",
+      "gloo_available": true,
+      "torch_num_threads": 2
+    },
+    "packages": {
+      "numpy": "2.5.3",
+      "torch": "2.14.0",
+      "tensorflow-cpu": "2.21.0",
+      "tensorflow": null,
+      "keras": "3.15.1",
+      "onnx": "1.23.0",
+      "onnxruntime": "1.30.0"
+    },
+    "git": {
+      "commit": "b273f699029551eabd64651e8c25ef8e319e6999",
+      "branch": "feat/training-benchmark",
+      "dirty_source": false
+    },
+    "env": {
+      "OMP_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "CUDA_VISIBLE_DEVICES": null
+    },
+    "container": false
+  },
+  "data": {
+    "digits": {
+      "train": {
+        "rows": 5000,
+        "sha256": "9ce0d48288a2108db3b5574a34d70768bf8a83d1f766902a96eed785e828661d"
+      },
+      "validation": {
+        "rows": 1000,
+        "sha256": "9555d0209eb34680dc574ba9d19ff8bf15bfa3b7a3b79029d581b9134672ffe6"
+      },
+      "test": {
+        "rows": 1000,
+        "sha256": "579a79ba9100a43fb5f9e279115488554e3b861d7228574f40d14cfc830f8b86"
+      },
+      "num_features": 784,
+      "num_classes": 10
+    },
+    "faces": {
+      "train": {
+        "rows": 451,
+        "sha256": "5dd8564174a42a8a09289aa04d2dd3b33d04f21cf55ebbbd5bd852f8a19c3b76"
+      },
+      "validation": {
+        "rows": 301,
+        "sha256": "e2933db6301cdae5f9aa7f121db68a567fddc164e852a9e2d8609d33fdfe340b"
+      },
+      "test": {
+        "rows": 150,
+        "sha256": "3ae83e6de2fe10113a642f4cac96554db9cf4ffea86168be62d29bc0320290d2"
+      },
+      "num_features": 4200,
+      "num_classes": 2
+    }
+  },
+  "hyperparameters": {
+    "digits": {
+      "hidden1": 64,
+      "hidden2": 32,
+      "lr": 0.5,
+      "epochs": 15,
+      "batch_size": 16
+    },
+    "faces": {
+      "hidden1": 32,
+      "hidden2": 16,
+      "lr": 0.5,
+      "epochs": 25,
+      "batch_size": 8
+    }
+  },
+  "profile_settings": {
+    "datasets": [
+      "digits",
+      "faces"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "train_n": null,
+    "epochs": null,
+    "parity_rows": 1000,
+    "parity_epochs": 2,
+    "single_iters": 1000,
+    "batch_sizes": [
+      1,
+      16,
+      128,
+      1000
+    ],
+    "batch_min_seconds": 0.5,
+    "concurrency": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "concurrent_requests": 2000,
+    "ddp_world_size": 2,
+    "mirrored_replicas": 2
+  },
+  "training": [
+    {
+      "dataset": "digits",
+      "framework": "numpy",
+      "variant": "original_from_scratch",
+      "seed": 0,
+      "train_rows": 5000,
+      "epochs": 15,
+      "train_seconds": 1.283941092000532,
+      "samples_per_second": 58413.89489539674,
+      "val_accuracy": 0.925,
+      "test_accuracy": 0.909,
+      "batch_size": 16,
+      "device": "cpu",
+      "dtype": "float64"
+    },
+    {
+      "dataset": "digits",
+      "framework": "pytorch",
+      "variant": "fp32",
+      "seed": 0,
+      "train_rows": 5000,
+      "epochs": 15,
+      "train_seconds": 3.51034246800009,
+      "samples_per_second": 21365.436758291264,
+      "val_accuracy": 0.925,
+      "test_accuracy": 0.909,
+      "batch_size": 16,
+      "grad_accum_steps": 1,
+      "effective_batch_size": 16,
+      "amp_dtype": null,
+      "grad_scaler": false,
+      "device": "cpu",
+      "num_workers": 0,
+      "dtype": "float32"
+    },
+    {
+      "dataset": "digits",
+      "framework": "pytorch",
+      "variant": "fp32_grad_accum_x2",
+      "seed": 0,
+      "train_rows": 5000,
+      "epochs": 15,
+      "train_seconds": 5.185778256000049,
+      "samples_per_second": 14462.631508245364,
+      "val_accuracy": 0.925,
+      "test_accuracy": 0.909,
+      "batch_size": 8,
+      "grad_accum_steps": 2,
+      "effective_batch_size": 16,
+      "amp_dtype": null,
+      "grad_scaler": false,
+      "device": "cpu",
+      "num_workers": 0,
+      "dtype": "float32"
+    },
+    {
+      "dataset": "digits",
+      "framework": "pytorch",
+      "variant": "fp32_dataloader_workers2",
+      "seed": 0,
+      "train_rows": 5000,
+      "epochs": 15,
+      "train_seconds": 10.829967052999564,
+      "samples_per_second": 6925.228824147469,
+      "val_accuracy": 0.925,
+      "test_accuracy": 0.909,
+      "batch_size": 16,
+      "grad_accum_steps": 1,
+      "effective_batch_size": 16,
+      "amp_dtype": null,
+      "grad_scaler": false,
+      "device": "cpu",
+      "num_workers": 2,
+      "dtype": "float32"
+    },
+    {
+      "dataset": "digits",
+      "framework": "pytorch",
+      "variant": "bf16_autocast",
+      "seed": 0,
+      "train_rows": 5000,
+      "epochs": 15,
+      "train_seconds": 5.003405118999581,
+      "samples_per_second": 14989.791595167908,
+      "val_accuracy": 0.925,
+      "test_accuracy": 0.91,
+      "batch_size": 16,
+      "grad_accum_steps": 1,
+      "effective_batch_size": 16,
+      "amp_dtype": "bfloat16",
+      "grad_scaler": false,
+      "device": "cpu",
+      "num_workers": 0,
+      "dtype": "float32"
+    },
+    {
+      "dataset": "digits",
+      "framework": "keras",
+      "variant": "fp32",
+      "seed": 0,
+      "train_rows": 5000,
+      "epochs": 15,
+      "train_seconds": 7.18056542100021,
+      "samples_per_second": 10444.859924352997,
+      "val_accuracy": 0.925,
+      "test_accuracy": 0.909,
+      "batch_size": 16,
+      "device": "cpu",
+      "dtype": "float32"
+    },
+    {
+      "dataset": "digits",
+      "framework": "numpy",
+      "variant": "original_from_scratch",
+      "seed": 1,
+      "train_rows": 5000,
+      "epochs": 15,
+      "train_seconds": 1.2003456660004304,
+      "samples_per_second": 62482.00174696437,
+      "val_accuracy": 0.927,
+      "test_accuracy": 0.896,
+      "batch_size": 16,
+      "device": "cpu",
+      "dtype": "float64"
+    },
+    {
+      "dataset": "digits",
+      "framework": "pytorch",
+      "variant": "fp32",
+      "seed": 1,
+      "train_rows": 5000,
+      "epochs": 15,
+      "train_seconds": 3.0547524019993944,
+      "samples_per_second": 24551.908020732237,
+      "val_accuracy": 0.927,
+      "test_accuracy": 0.896,
+      "batch_size": 16,
+      "grad_accum_steps": 1,
+      "effective_batch_size": 16,
+      "amp_dtype": null,
+      "grad_scaler": false,
+      "device": "cpu",
+      "num_workers": 0,
+      "dtype": "float32"
+    },
+    {
+      "dataset": "digits",
+      "framework": "pytorch",
+      "variant": "fp32_grad_accum_x2",
+      "seed": 1,
+      "train_rows": 5000,
+      "epochs": 15,
+      "train_seconds": 5.096807117000026,
+      "samples_per_second": 14715.094818841193,
+      "val_accuracy": 0.927,
+      "test_accuracy": 0.896,
+      "batch_size": 8,
+      "grad_accum_steps": 2,
+      "effective_batch_size": 16,
+      "amp_dtype": null,
+      "grad_scaler": false,
+      "device": "cpu",
+      "num_workers": 0,
+      "dtype": "float32"
+    },
+    {
+      "dataset": "digits",
+      "framework": "pytorch",
+      "variant": "fp32_dataloader_workers2",
+      "seed": 1,
+      "train_rows": 5000,
+      "epochs": 15,
+      "train_seconds": 10.649928868000643,
+      "samples_per_second": 7042.300557081568,
+      "val_accuracy": 0.927,
+      "test_accuracy": 0.896,
+      "batch_size": 16,
+      "grad_accum_steps": 1,
+      "effective_batch_size": 16,
+      "amp_dtype": null,
+      "grad_scaler": false,
+      "device": "cpu",
+      "num_workers": 2,
+      "dtype": "float32"
+    },
+    {
+      "dataset": "digits",
+      "framework": "pytorch",
+      "variant": "bf16_autocast",
+      "seed": 1,
+      "train_rows": 5000,
+      "epochs": 15,
+      "train_seconds": 5.081164074999833,
+      "samples_per_second": 14760.39720287963,
+      "val_accuracy": 0.928,
+      "test_accuracy": 0.896,
+      "batch_size": 16,
+      "grad_accum_steps": 1,
+      "effective_batch_size": 16,
+      "amp_dtype": "bfloat16",
+      "grad_scaler": false,
+      "device": "cpu",
+      "num_workers": 0,
+      "dtype": "float32"
+    },
+    {
+      "dataset": "digits",
+      "framework": "keras",
+      "variant": "fp32",
+      "seed": 1,
+      "train_rows": 5000,
+      "epochs": 15,
+      "train_seconds": 6.956650482000441,
+      "samples_per_second": 10781.050477389104,
+      "val_accuracy": 0.927,
+      "test_accuracy": 0.896,
+      "batch_size": 16,
+      "device": "cpu",
+      "dtype": "float32"
+    },
+    {
+      "dataset": "digits",
+      "framework": "numpy",
+      "variant": "original_from_scratch",
+      "seed": 2,
+      "train_rows": 5000,
+      "epochs": 15,
+      "train_seconds": 1.1503712739995535,
+      "samples_per_second": 65196.342863503305,
+      "val_accuracy": 0.906,
+      "test_accuracy": 0.902,
+      "batch_size": 16,
+      "device": "cpu",
+      "dtype": "float64"
+    },
+    {
+      "dataset": "digits",
+      "framework": "pytorch",
+      "variant": "fp32",
+      "seed": 2,
+      "train_rows": 5000,
+      "epochs": 15,
+      "train_seconds": 3.339140576000318,
+      "samples_per_second": 22460.869284466105,
+      "val_accuracy": 0.906,
+      "test_accuracy": 0.902,
+      "batch_size": 16,
+      "grad_accum_steps": 1,
+      "effective_batch_size": 16,
+      "amp_dtype": null,
+      "grad_scaler": false,
+      "device": "cpu",
+      "num_workers": 0,
+      "dtype": "float32"
+    },
+    {
+      "dataset": "digits",
+      "framework": "pytorch",
+      "variant": "fp32_grad_accum_x2",
+      "seed": 2,
+      "train_rows": 5000,
+      "epochs": 15,
+      "train_seconds": 5.2222841469993,
+      "samples_per_second": 14361.531829533758,
+      "val_accuracy": 0.906,
+      "test_accuracy": 0.902,
+      "batch_size": 8,
+      "grad_accum_steps": 2,
+      "effective_batch_size": 16,
+      "amp_dtype": null,
+      "grad_scaler": false,
+      "device": "cpu",
+      "num_workers": 0,
+      "dtype": "float32"
+    },
+    {
+      "dataset": "digits",
+      "framework": "pytorch",
+      "variant": "fp32_dataloader_workers2",
+      "seed": 2,
+      "train_rows": 5000,
+      "epochs": 15,
+      "train_seconds": 10.710040333000507,
+      "samples_per_second": 7002.77474856046,
+      "val_accuracy": 0.906,
+      "test_accuracy": 0.902,
+      "batch_size": 16,
+      "grad_accum_steps": 1,
+      "effective_batch_size": 16,
+      "amp_dtype": null,
+      "grad_scaler": false,
+      "device": "cpu",
+      "num_workers": 2,
+      "dtype": "float32"
+    },
+    {
+      "dataset": "digits",
+      "framework": "pytorch",
+      "variant": "bf16_autocast",
+      "seed": 2,
+      "train_rows": 5000,
+      "epochs": 15,
+      "train_seconds": 4.867981046999375,
+      "samples_per_second": 15406.797864636308,
+      "val_accuracy": 0.906,
+      "test_accuracy": 0.902,
+      "batch_size": 16,
+      "grad_accum_steps": 1,
+      "effective_batch_size": 16,
+      "amp_dtype": "bfloat16",
+      "grad_scaler": false,
+      "device": "cpu",
+      "num_workers": 0,
+      "dtype": "float32"
+    },
+    {
+      "dataset": "digits",
+      "framework": "keras",
+      "variant": "fp32",
+      "seed": 2,
+      "train_rows": 5000,
+      "epochs": 15,
+      "train_seconds": 7.220495847000166,
+      "samples_per_second": 10387.098280952488,
+      "val_accuracy": 0.906,
+      "test_accuracy": 0.902,
+      "batch_size": 16,
+      "device": "cpu",
+      "dtype": "float32"
+    },
+    {
+      "dataset": "faces",
+      "framework": "numpy",
+      "variant": "original_from_scratch",
+      "seed": 0,
+      "train_rows": 451,
+      "epochs": 25,
+      "train_seconds": 1.056016045999968,
+      "samples_per_second": 10676.921096708737,
+      "val_accuracy": 0.8970099667774086,
+      "test_accuracy": 0.9066666666666666,
+      "batch_size": 8,
+      "device": "cpu",
+      "dtype": "float64"
+    },
+    {
+      "dataset": "faces",
+      "framework": "pytorch",
+      "variant": "fp32",
+      "seed": 0,
+      "train_rows": 451,
+      "epochs": 25,
+      "train_seconds": 1.1342495649996636,
+      "samples_per_second": 9940.493122431433,
+      "val_accuracy": 0.8970099667774086,
+      "test_accuracy": 0.9066666666666666,
+      "batch_size": 8,
+      "grad_accum_steps": 1,
+      "effective_batch_size": 8,
+      "amp_dtype": null,
+      "grad_scaler": false,
+      "device": "cpu",
+      "num_workers": 0,
+      "dtype": "float32"
+    },
+    {
+      "dataset": "faces",
+      "framework": "pytorch",
+      "variant": "fp32_grad_accum_x2",
+      "seed": 0,
+      "train_rows": 451,
+      "epochs": 25,
+      "train_seconds": 1.6950910929999736,
+      "samples_per_second": 6651.559934779372,
+      "val_accuracy": 0.8970099667774086,
+      "test_accuracy": 0.9066666666666666,
+      "batch_size": 4,
+      "grad_accum_steps": 2,
+      "effective_batch_size": 8,
+      "amp_dtype": null,
+      "grad_scaler": false,
+      "device": "cpu",
+      "num_workers": 0,
+      "dtype": "float32"
+    },
+    {
+      "dataset": "faces",
+      "framework": "pytorch",
+      "variant": "fp32_dataloader_workers2",
+      "seed": 0,
+      "train_rows": 451,
+      "epochs": 25,
+      "train_seconds": 3.7745751789998394,
+      "samples_per_second": 2987.091120274778,
+      "val_accuracy": 0.8970099667774086,
+      "test_accuracy": 0.9066666666666666,
+      "batch_size": 8,
+      "grad_accum_steps": 1,
+      "effective_batch_size": 8,
+      "amp_dtype": null,
+      "grad_scaler": false,
+      "device": "cpu",
+      "num_workers": 2,
+      "dtype": "float32"
+    },
+    {
+      "dataset": "faces",
+      "framework": "pytorch",
+      "variant": "bf16_autocast",
+      "seed": 0,
+      "train_rows": 451,
+      "epochs": 25,
+      "train_seconds": 1.4184333780003726,
+      "samples_per_second": 7948.910519784059,
+      "val_accuracy": 0.8970099667774086,
+      "test_accuracy": 0.9066666666666666,
+      "batch_size": 8,
+      "grad_accum_steps": 1,
+      "effective_batch_size": 8,
+      "amp_dtype": "bfloat16",
+      "grad_scaler": false,
+      "device": "cpu",
+      "num_workers": 0,
+      "dtype": "float32"
+    },
+    {
+      "dataset": "faces",
+      "framework": "keras",
+      "variant": "fp32",
+      "seed": 0,
+      "train_rows": 451,
+      "epochs": 25,
+      "train_seconds": 3.776107644000149,
+      "samples_per_second": 2985.878863362073,
+      "val_accuracy": 0.8970099667774086,
+      "test_accuracy": 0.9066666666666666,
+      "batch_size": 8,
+      "device": "cpu",
+      "dtype": "float32"
+    },
+    {
+      "dataset": "faces",
+      "framework": "numpy",
+      "variant": "original_from_scratch",
+      "seed": 1,
+      "train_rows": 451,
+      "epochs": 25,
+      "train_seconds": 0.9760248910006339,
+      "samples_per_second": 11551.959487878139,
+      "val_accuracy": 0.9003322259136213,
+      "test_accuracy": 0.9066666666666666,
+      "batch_size": 8,
+      "device": "cpu",
+      "dtype": "float64"
+    },
+    {
+      "dataset": "faces",
+      "framework": "pytorch",
+      "variant": "fp32",
+      "seed": 1,
+      "train_rows": 451,
+      "epochs": 25,
+      "train_seconds": 1.0950257610002154,
+      "samples_per_second": 10296.561415780046,
+      "val_accuracy": 0.9003322259136213,
+      "test_accuracy": 0.9066666666666666,
+      "batch_size": 8,
+      "grad_accum_steps": 1,
+      "effective_batch_size": 8,
+      "amp_dtype": null,
+      "grad_scaler": false,
+      "device": "cpu",
+      "num_workers": 0,
+      "dtype": "float32"
+    },
+    {
+      "dataset": "faces",
+      "framework": "pytorch",
+      "variant": "fp32_grad_accum_x2",
+      "seed": 1,
+      "train_rows": 451,
+      "epochs": 25,
+      "train_seconds": 1.9924353830001564,
+      "samples_per_second": 5658.90371963903,
+      "val_accuracy": 0.9003322259136213,
+      "test_accuracy": 0.9066666666666666,
+      "batch_size": 4,
+      "grad_accum_steps": 2,
+      "effective_batch_size": 8,
+      "amp_dtype": null,
+      "grad_scaler": false,
+      "device": "cpu",
+      "num_workers": 0,
+      "dtype": "float32"
+    },
+    {
+      "dataset": "faces",
+      "framework": "pytorch",
+      "variant": "fp32_dataloader_workers2",
+      "seed": 1,
+      "train_rows": 451,
+      "epochs": 25,
+      "train_seconds": 3.509396743000252,
+      "samples_per_second": 3212.80289055058,
+      "val_accuracy": 0.9003322259136213,
+      "test_accuracy": 0.9066666666666666,
+      "batch_size": 8,
+      "grad_accum_steps": 1,
+      "effective_batch_size": 8,
+      "amp_dtype": null,
+      "grad_scaler": false,
+      "device": "cpu",
+      "num_workers": 2,
+      "dtype": "float32"
+    },
+    {
+      "dataset": "faces",
+      "framework": "pytorch",
+      "variant": "bf16_autocast",
+      "seed": 1,
+      "train_rows": 451,
+      "epochs": 25,
+      "train_seconds": 1.4347203669994997,
+      "samples_per_second": 7858.674247149606,
+      "val_accuracy": 0.9003322259136213,
+      "test_accuracy": 0.9066666666666666,
+      "batch_size": 8,
+      "grad_accum_steps": 1,
+      "effective_batch_size": 8,
+      "amp_dtype": "bfloat16",
+      "grad_scaler": false,
+      "device": "cpu",
+      "num_workers": 0,
+      "dtype": "float32"
+    },
+    {
+      "dataset": "faces",
+      "framework": "keras",
+      "variant": "fp32",
+      "seed": 1,
+      "train_rows": 451,
+      "epochs": 25,
+      "train_seconds": 3.7946499630006656,
+      "samples_per_second": 2971.288553604601,
+      "val_accuracy": 0.9003322259136213,
+      "test_accuracy": 0.9066666666666666,
+      "batch_size": 8,
+      "device": "cpu",
+      "dtype": "float32"
+    },
+    {
+      "dataset": "faces",
+      "framework": "numpy",
+      "variant": "original_from_scratch",
+      "seed": 2,
+      "train_rows": 451,
+      "epochs": 25,
+      "train_seconds": 1.1010119639995537,
+      "samples_per_second": 10240.579002468106,
+      "val_accuracy": 0.8471760797342193,
+      "test_accuracy": 0.9133333333333333,
+      "batch_size": 8,
+      "device": "cpu",
+      "dtype": "float64"
+    },
+    {
+      "dataset": "faces",
+      "framework": "pytorch",
+      "variant": "fp32",
+      "seed": 2,
+      "train_rows": 451,
+      "epochs": 25,
+      "train_seconds": 1.1139493270002276,
+      "samples_per_second": 10121.645326868353,
+      "val_accuracy": 0.8471760797342193,
+      "test_accuracy": 0.9133333333333333,
+      "batch_size": 8,
+      "grad_accum_steps": 1,
+      "effective_batch_size": 8,
+      "amp_dtype": null,
+      "grad_scaler": false,
+      "device": "cpu",
+      "num_workers": 0,
+      "dtype": "float32"
+    },
+    {
+      "dataset": "faces",
+      "framework": "pytorch",
+      "variant": "fp32_grad_accum_x2",
+      "seed": 2,
+      "train_rows": 451,
+      "epochs": 25,
+      "train_seconds": 1.6774809369999275,
+      "samples_per_second": 6721.387856820985,
+      "val_accuracy": 0.8471760797342193,
+      "test_accuracy": 0.9133333333333333,
+      "batch_size": 4,
+      "grad_accum_steps": 2,
+      "effective_batch_size": 8,
+      "amp_dtype": null,
+      "grad_scaler": false,
+      "device": "cpu",
+      "num_workers": 0,
+      "dtype": "float32"
+    },
+    {
+      "dataset": "faces",
+      "framework": "pytorch",
+      "variant": "fp32_dataloader_workers2",
+      "seed": 2,
+      "train_rows": 451,
+      "epochs": 25,
+      "train_seconds": 3.7327270440000575,
+      "samples_per_second": 3020.5798246414256,
+      "val_accuracy": 0.8471760797342193,
+      "test_accuracy": 0.9133333333333333,
+      "batch_size": 8,
+      "grad_accum_steps": 1,
+      "effective_batch_size": 8,
+      "amp_dtype": null,
+      "grad_scaler": false,
+      "device": "cpu",
+      "num_workers": 2,
+      "dtype": "float32"
+    },
+    {
+      "dataset": "faces",
+      "framework": "pytorch",
+      "variant": "bf16_autocast",
+      "seed": 2,
+      "train_rows": 451,
+      "epochs": 25,
+      "train_seconds": 1.3800998059996346,
+      "samples_per_second": 8169.698996394893,
+      "val_accuracy": 0.8471760797342193,
+      "test_accuracy": 0.9133333333333333,
+      "batch_size": 8,
+      "grad_accum_steps": 1,
+      "effective_batch_size": 8,
+      "amp_dtype": "bfloat16",
+      "grad_scaler": false,
+      "device": "cpu",
+      "num_workers": 0,
+      "dtype": "float32"
+    },
+    {
+      "dataset": "faces",
+      "framework": "keras",
+      "variant": "fp32",
+      "seed": 2,
+      "train_rows": 451,
+      "epochs": 25,
+      "train_seconds": 3.9496467039998606,
+      "samples_per_second": 2854.685708618357,
+      "val_accuracy": 0.8471760797342193,
+      "test_accuracy": 0.9133333333333333,
+      "batch_size": 8,
+      "device": "cpu",
+      "dtype": "float32"
+    }
+  ],
+  "parity": {
+    "description": "max |weight difference| after identical float64 training runs (same data, initial weights, and batch order)",
+    "rows": 1000,
+    "epochs": 2,
+    "numpy_vs_pytorch": 3.885780586188048e-16,
+    "numpy_vs_keras": 4.996003610813204e-16,
+    "grad_accum_8x2_vs_batch16": 4.440892098500626e-16,
+    "dataloader_workers2_vs_workers0": 0.0,
+    "tolerance": 1e-09
+  },
+  "checkpoint_recovery": {
+    "epochs_total": 15,
+    "interrupted_after_epoch": 6,
+    "checkpoint_epoch": 6,
+    "checkpoint_bytes": 213553,
+    "resumed_from_epoch": 6,
+    "epochs_run_before_interrupt": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "epochs_run_after_resume": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "resume_seconds": 1.9870881060005559,
+    "max_abs_diff_vs_uninterrupted": 0.0,
+    "bitwise_identical": true
+  },
+  "ddp": {
+    "exactness_float64": {
+      "rows": 1000,
+      "epochs": 2,
+      "backend": "gloo",
+      "max_abs_diff_vs_single_process": 4.996003610813204e-16,
+      "all_ranks_identical": true,
+      "launch_attempts": 1
+    },
+    "run": {
+      "backend": "gloo",
+      "world_size": 2,
+      "device_type": "cpu",
+      "global_batch_size": 16,
+      "per_rank_batch_size": 8,
+      "launcher_wall_seconds_incl_spawn": 15.528397342000062,
+      "ranks": [
+        {
+          "rank": 0,
+          "rows_per_epoch_this_rank": 2500,
+          "wall_seconds": 12.854015894999975,
+          "epoch_losses": [
+            1.4020033709526063,
+            0.4940407079100609,
+            0.3462053870201111,
+            0.24858464883863926,
+            0.20569700839221478,
+            0.1469164536193013,
+            0.12387347560822964,
+            0.09047539869695902,
+            0.06372277314066888,
+            0.04549154379144311,
+            0.03420029077660292,
+            0.027455014678277077,
+            0.019589640898630023,
+            0.015709735349565743,
+            0.011753476113919168
+          ],
+          "param_sha256": "c93ed1279fbf3b8ae27d50c0841fbdc9cd28abbc4cf9e1dd623a32804f5319c6",
+          "all_ranks_identical": true,
+          "test_accuracy": 0.909
+        },
+        {
+          "rank": 1,
+          "rows_per_epoch_this_rank": 2500,
+          "wall_seconds": 12.854828313000326,
+          "epoch_losses": [
+            1.4011574692726134,
+            0.47996433491706847,
+            0.3088474869549274,
+            0.23696975724101066,
+            0.17352859651595354,
+            0.14252745565772057,
+            0.10833464489281178,
+            0.08550790875256062,
+            0.06394290644563734,
+            0.048983891478553414,
+            0.03694021435473114,
+            0.023808557970821858,
+            0.017360477661155164,
+            0.012898419634997845,
+            0.01176243094317615
+          ],
+          "param_sha256": "c93ed1279fbf3b8ae27d50c0841fbdc9cd28abbc4cf9e1dd623a32804f5319c6",
+          "all_ranks_identical": true
+        }
+      ],
+      "all_ranks_identical": true,
+      "test_accuracy": 0.909,
+      "launch_attempts": 1,
+      "failed_attempts": [],
+      "single_process_train_seconds": 3.366968070999974,
+      "single_process_test_accuracy": 0.909,
+      "rank_train_seconds": [
+        12.854015894999975,
+        12.854828313000326
+      ],
+      "note": "Separate processes with gloo all-reduce on one CPU host: validates DDP code and gradient sync; not multi-GPU training"
+    }
+  },
+  "mirrored": {
+    "exactness_float64": {
+      "dataset": "digits",
+      "device_kind": "logical-cpu",
+      "devices": [
+        "/cpu:0",
+        "/cpu:1"
+      ],
+      "num_replicas_in_sync": 2,
+      "global_batch_size": 16,
+      "per_replica_batch_size": 8,
+      "epochs": 2,
+      "train_rows": 1000,
+      "floatx": "float64",
+      "mirrored_train_seconds": 1.5384167629999865,
+      "single_device_train_seconds": 0.4880038740002419,
+      "mirrored_test_accuracy": 0.476,
+      "single_device_test_accuracy": 0.476,
+      "max_abs_weight_diff_vs_single_device": 4.440892098500626e-16,
+      "note": "Logical CPU devices on one host: exercises the strategy, not GPU scaling"
+    },
+    "run": {
+      "dataset": "digits",
+      "device_kind": "logical-cpu",
+      "devices": [
+        "/cpu:0",
+        "/cpu:1"
+      ],
+      "num_replicas_in_sync": 2,
+      "global_batch_size": 16,
+      "per_replica_batch_size": 8,
+      "epochs": 15,
+      "train_rows": 5000,
+      "floatx": "float32",
+      "mirrored_train_seconds": 20.558341606000795,
+      "single_device_train_seconds": 8.030155976999595,
+      "mirrored_test_accuracy": 0.909,
+      "single_device_test_accuracy": 0.909,
+      "max_abs_weight_diff_vs_single_device": 2.562999725341797e-06,
+      "note": "Logical CPU devices on one host: exercises the strategy, not GPU scaling"
+    }
+  },
+  "onnx": {
+    "digits": {
+      "path": "models/digits_mlp.onnx",
+      "opset": 17,
+      "bytes": 211380,
+      "sha256": "b1cf8001a4d8285e78506aff92efb53c6bd41928944f4f59a49f8668272b375c",
+      "graph_nodes": [
+        "Gemm",
+        "Sigmoid",
+        "Gemm",
+        "Sigmoid",
+        "Gemm"
+      ],
+      "parity_test_split": {
+        "rows": 1000,
+        "max_abs_prob_diff": 1.0132789611816406e-06,
+        "argmax_agreement": 1.0
+      }
+    },
+    "faces": {
+      "path": "models/faces_mlp.onnx",
+      "opset": 17,
+      "bytes": 540754,
+      "sha256": "0399be51aa57f908a719a8abb41c42e6899e7febe9d0638d800f9a9012ace910",
+      "graph_nodes": [
+        "Gemm",
+        "Sigmoid",
+        "Gemm",
+        "Sigmoid",
+        "Gemm"
+      ],
+      "parity_test_split": {
+        "rows": 150,
+        "max_abs_prob_diff": 2.384185791015625e-07,
+        "argmax_agreement": 1.0
+      }
+    }
+  },
+  "inference": {
+    "single_record": [
+      {
+        "dataset": "digits",
+        "backend": "numpy_original",
+        "iterations": 1000,
+        "p50_us": 35.20400014167535,
+        "p95_us": 63.504850504614296,
+        "p99_us": 82.24513016102719,
+        "mean_us": 40.119777997460915
+      },
+      {
+        "dataset": "digits",
+        "backend": "pytorch_eager",
+        "iterations": 1000,
+        "p50_us": 31.63699966535205,
+        "p95_us": 55.0022499737679,
+        "p99_us": 86.06202007285899,
+        "mean_us": 39.4458760129055
+      },
+      {
+        "dataset": "digits",
+        "backend": "onnxruntime",
+        "iterations": 1000,
+        "p50_us": 14.762499631615356,
+        "p95_us": 23.965449918250663,
+        "p99_us": 49.19228052131074,
+        "mean_us": 16.957406000074116
+      },
+      {
+        "dataset": "digits",
+        "backend": "keras_tf_function",
+        "iterations": 1000,
+        "p50_us": 421.36100000789156,
+        "p95_us": 771.265199409754,
+        "p99_us": 997.4558500380225,
+        "mean_us": 463.34510300494003
+      },
+      {
+        "dataset": "faces",
+        "backend": "numpy_original",
+        "iterations": 1000,
+        "p50_us": 46.84150007960852,
+        "p95_us": 75.25140053985523,
+        "p99_us": 91.66174980236973,
+        "mean_us": 50.55931299466465
+      },
+      {
+        "dataset": "faces",
+        "backend": "pytorch_eager",
+        "iterations": 1000,
+        "p50_us": 43.00699993109447,
+        "p95_us": 104.13754976070776,
+        "p99_us": 163.8943094076239,
+        "mean_us": 58.80040799911512
+      },
+      {
+        "dataset": "faces",
+        "backend": "onnxruntime",
+        "iterations": 1000,
+        "p50_us": 20.11700007642503,
+        "p95_us": 30.411400348384632,
+        "p99_us": 50.21538964683714,
+        "mean_us": 21.990494018609752
+      },
+      {
+        "dataset": "faces",
+        "backend": "keras_tf_function",
+        "iterations": 1000,
+        "p50_us": 437.7744999146671,
+        "p95_us": 623.7709501874632,
+        "p99_us": 739.9148805689035,
+        "mean_us": 460.41651397354144
+      }
+    ],
+    "batch": [
+      {
+        "dataset": "digits",
+        "backend": "numpy_original",
+        "batch_size": 1,
+        "calls": 13678,
+        "rows_per_second": 27354.948202243813,
+        "ms_per_call": 0.03655645744991665
+      },
+      {
+        "dataset": "digits",
+        "backend": "numpy_original",
+        "batch_size": 16,
+        "calls": 6176,
+        "rows_per_second": 197606.70159938902,
+        "ms_per_call": 0.08096891386020418
+      },
+      {
+        "dataset": "digits",
+        "backend": "numpy_original",
+        "batch_size": 128,
+        "calls": 1373,
+        "rows_per_second": 351280.0681942847,
+        "ms_per_call": 0.36438161908237343
+      },
+      {
+        "dataset": "digits",
+        "backend": "numpy_original",
+        "batch_size": 1000,
+        "calls": 193,
+        "rows_per_second": 385888.17115214345,
+        "ms_per_call": 2.5914243419649465
+      },
+      {
+        "dataset": "digits",
+        "backend": "pytorch_eager",
+        "batch_size": 1,
+        "calls": 14978,
+        "rows_per_second": 29955.865617964013,
+        "ms_per_call": 0.03338244378424229
+      },
+      {
+        "dataset": "digits",
+        "backend": "pytorch_eager",
+        "batch_size": 16,
+        "calls": 8183,
+        "rows_per_second": 261855.89892397748,
+        "ms_per_call": 0.061102308810866826
+      },
+      {
+        "dataset": "digits",
+        "backend": "pytorch_eager",
+        "batch_size": 128,
+        "calls": 3263,
+        "rows_per_second": 835309.4010008044,
+        "ms_per_call": 0.15323663285321593
+      },
+      {
+        "dataset": "digits",
+        "backend": "pytorch_eager",
+        "batch_size": 1000,
+        "calls": 617,
+        "rows_per_second": 1232316.0721277155,
+        "ms_per_call": 0.8114801247973673
+      },
+      {
+        "dataset": "digits",
+        "backend": "onnxruntime",
+        "batch_size": 1,
+        "calls": 31422,
+        "rows_per_second": 62842.72504678878,
+        "ms_per_call": 0.01591274088218584
+      },
+      {
+        "dataset": "digits",
+        "backend": "onnxruntime",
+        "batch_size": 16,
+        "calls": 15876,
+        "rows_per_second": 508001.3451666732,
+        "ms_per_call": 0.03149597959184629
+      },
+      {
+        "dataset": "digits",
+        "backend": "onnxruntime",
+        "batch_size": 128,
+        "calls": 4485,
+        "rows_per_second": 1148074.9804554842,
+        "ms_per_call": 0.111490975919724
+      },
+      {
+        "dataset": "digits",
+        "backend": "onnxruntime",
+        "batch_size": 1000,
+        "calls": 738,
+        "rows_per_second": 1475115.3202377597,
+        "ms_per_call": 0.6779131002712517
+      },
+      {
+        "dataset": "digits",
+        "backend": "keras_tf_function",
+        "batch_size": 1,
+        "calls": 1267,
+        "rows_per_second": 2532.7511156227442,
+        "ms_per_call": 0.39482758247808464
+      },
+      {
+        "dataset": "digits",
+        "backend": "keras_tf_function",
+        "batch_size": 16,
+        "calls": 945,
+        "rows_per_second": 30225.466024190424,
+        "ms_per_call": 0.5293549481485142
+      },
+      {
+        "dataset": "digits",
+        "backend": "keras_tf_function",
+        "batch_size": 128,
+        "calls": 582,
+        "rows_per_second": 148898.664361334,
+        "ms_per_call": 0.8596450515458017
+      },
+      {
+        "dataset": "digits",
+        "backend": "keras_tf_function",
+        "batch_size": 1000,
+        "calls": 257,
+        "rows_per_second": 512273.58167959185,
+        "ms_per_call": 1.9520819260702438
+      },
+      {
+        "dataset": "faces",
+        "backend": "numpy_original",
+        "batch_size": 1,
+        "calls": 10100,
+        "rows_per_second": 20199.103725368535,
+        "ms_per_call": 0.04950714712871523
+      },
+      {
+        "dataset": "faces",
+        "backend": "numpy_original",
+        "batch_size": 16,
+        "calls": 2345,
+        "rows_per_second": 75033.92915491317,
+        "ms_per_call": 0.21323686737724745
+      },
+      {
+        "dataset": "faces",
+        "backend": "numpy_original",
+        "batch_size": 128,
+        "calls": 468,
+        "rows_per_second": 119640.87318577978,
+        "ms_per_call": 1.0698684871786255
+      },
+      {
+        "dataset": "faces",
+        "backend": "numpy_original",
+        "batch_size": 1000,
+        "calls": 54,
+        "rows_per_second": 106600.65701295612,
+        "ms_per_call": 9.3808052222273
+      },
+      {
+        "dataset": "faces",
+        "backend": "pytorch_eager",
+        "batch_size": 1,
+        "calls": 12167,
+        "rows_per_second": 24283.715758316044,
+        "ms_per_call": 0.04117985937376765
+      },
+      {
+        "dataset": "faces",
+        "backend": "pytorch_eager",
+        "batch_size": 16,
+        "calls": 4836,
+        "rows_per_second": 154747.8926813796,
+        "ms_per_call": 0.10339397663361678
+      },
+      {
+        "dataset": "faces",
+        "backend": "pytorch_eager",
+        "batch_size": 128,
+        "calls": 1884,
+        "rows_per_second": 482303.92476050614,
+        "ms_per_call": 0.26539282271766695
+      },
+      {
+        "dataset": "faces",
+        "backend": "pytorch_eager",
+        "batch_size": 1000,
+        "calls": 385,
+        "rows_per_second": 768948.7885659598,
+        "ms_per_call": 1.300476722077859
+      },
+      {
+        "dataset": "faces",
+        "backend": "onnxruntime",
+        "batch_size": 1,
+        "calls": 22197,
+        "rows_per_second": 44393.87862708699,
+        "ms_per_call": 0.02252562810292157
+      },
+      {
+        "dataset": "faces",
+        "backend": "onnxruntime",
+        "batch_size": 16,
+        "calls": 12207,
+        "rows_per_second": 387911.4893435848,
+        "ms_per_call": 0.04124652256903977
+      },
+      {
+        "dataset": "faces",
+        "backend": "onnxruntime",
+        "batch_size": 128,
+        "calls": 2673,
+        "rows_per_second": 684100.9257606745,
+        "ms_per_call": 0.1871068948747183
+      },
+      {
+        "dataset": "faces",
+        "backend": "onnxruntime",
+        "batch_size": 1000,
+        "calls": 446,
+        "rows_per_second": 890672.4616027736,
+        "ms_per_call": 1.1227471860985692
+      },
+      {
+        "dataset": "faces",
+        "backend": "keras_tf_function",
+        "batch_size": 1,
+        "calls": 1063,
+        "rows_per_second": 2125.7651879781174,
+        "ms_per_call": 0.47041884289728714
+      },
+      {
+        "dataset": "faces",
+        "backend": "keras_tf_function",
+        "batch_size": 16,
+        "calls": 734,
+        "rows_per_second": 23452.288684046354,
+        "ms_per_call": 0.6822361866492012
+      },
+      {
+        "dataset": "faces",
+        "backend": "keras_tf_function",
+        "batch_size": 128,
+        "calls": 368,
+        "rows_per_second": 94137.51698173494,
+        "ms_per_call": 1.3597129402173975
+      },
+      {
+        "dataset": "faces",
+        "backend": "keras_tf_function",
+        "batch_size": 1000,
+        "calls": 93,
+        "rows_per_second": 185137.52204238274,
+        "ms_per_call": 5.401390215059021
+      }
+    ],
+    "concurrent": [
+      {
+        "dataset": "digits",
+        "backend": "numpy_original",
+        "threads": 1,
+        "requests": 2000,
+        "requests_per_second": 14038.679848042097,
+        "p50_us": 54.0094997631968,
+        "p95_us": 82.60030012934293,
+        "p99_us": 114.7817499077064,
+        "mean_us": 61.90838898282891
+      },
+      {
+        "dataset": "digits",
+        "backend": "numpy_original",
+        "threads": 2,
+        "requests": 2000,
+        "requests_per_second": 8072.852684055248,
+        "p50_us": 223.0674999736948,
+        "p95_us": 429.71390007551224,
+        "p99_us": 617.7786806347284,
+        "mean_us": 229.34390849968622
+      },
+      {
+        "dataset": "digits",
+        "backend": "numpy_original",
+        "threads": 4,
+        "requests": 2000,
+        "requests_per_second": 8684.709289179047,
+        "p50_us": 353.4094998940418,
+        "p95_us": 990.5112998239929,
+        "p99_us": 1526.2791199074854,
+        "mean_us": 428.96986551068034
+      },
+      {
+        "dataset": "digits",
+        "backend": "numpy_original",
+        "threads": 8,
+        "requests": 2000,
+        "requests_per_second": 9246.08474429161,
+        "p50_us": 554.1005002669408,
+        "p95_us": 2301.35895044441,
+        "p99_us": 5290.967969867778,
+        "mean_us": 788.9507095078443
+      },
+      {
+        "dataset": "digits",
+        "backend": "pytorch_eager",
+        "threads": 1,
+        "requests": 2000,
+        "requests_per_second": 8735.663068019241,
+        "p50_us": 80.08300028450321,
+        "p95_us": 129.87079990125494,
+        "p99_us": 253.52555000608837,
+        "mean_us": 97.68844549580535
+      },
+      {
+        "dataset": "digits",
+        "backend": "pytorch_eager",
+        "threads": 2,
+        "requests": 2000,
+        "requests_per_second": 6669.784968998814,
+        "p50_us": 267.95450003191945,
+        "p95_us": 445.74979979188356,
+        "p99_us": 606.4947898630633,
+        "mean_us": 286.8510589992184
+      },
+      {
+        "dataset": "digits",
+        "backend": "pytorch_eager",
+        "threads": 4,
+        "requests": 2000,
+        "requests_per_second": 3186.6795672369967,
+        "p50_us": 648.9009997494577,
+        "p95_us": 1356.8438506808886,
+        "p99_us": 1920.0627896225342,
+        "mean_us": 1111.8447060148355
+      },
+      {
+        "dataset": "digits",
+        "backend": "pytorch_eager",
+        "threads": 8,
+        "requests": 2000,
+        "requests_per_second": 3873.137571056684,
+        "p50_us": 1856.3160001576762,
+        "p95_us": 3937.778800127489,
+        "p99_us": 5528.641810042245,
+        "mean_us": 2034.2983020027532
+      },
+      {
+        "dataset": "digits",
+        "backend": "onnxruntime",
+        "threads": 1,
+        "requests": 2000,
+        "requests_per_second": 17576.26843802532,
+        "p50_us": 40.12499994132668,
+        "p95_us": 64.80710039795667,
+        "p99_us": 90.44326045113847,
+        "mean_us": 46.43203500381787
+      },
+      {
+        "dataset": "digits",
+        "backend": "onnxruntime",
+        "threads": 2,
+        "requests": 2000,
+        "requests_per_second": 17334.365328938486,
+        "p50_us": 101.35499951502425,
+        "p95_us": 158.80234996075157,
+        "p99_us": 246.09071017039238,
+        "mean_us": 100.07588650705657
+      },
+      {
+        "dataset": "digits",
+        "backend": "onnxruntime",
+        "threads": 4,
+        "requests": 2000,
+        "requests_per_second": 17899.485368345784,
+        "p50_us": 181.09150005329866,
+        "p95_us": 425.9739500412252,
+        "p99_us": 733.8059896937921,
+        "mean_us": 188.68108348988244
+      },
+      {
+        "dataset": "digits",
+        "backend": "onnxruntime",
+        "threads": 8,
+        "requests": 2000,
+        "requests_per_second": 18510.419181815087,
+        "p50_us": 359.29549994762056,
+        "p95_us": 827.856399519078,
+        "p99_us": 1275.2479396931446,
+        "mean_us": 376.7033915023604
+      },
+      {
+        "dataset": "digits",
+        "backend": "keras_tf_function",
+        "threads": 1,
+        "requests": 2000,
+        "requests_per_second": 2567.2190528358224,
+        "p50_us": 346.73500022108783,
+        "p95_us": 495.2871506702648,
+        "p99_us": 683.4322898703249,
+        "mean_us": 375.15651898593205
+      },
+      {
+        "dataset": "digits",
+        "backend": "keras_tf_function",
+        "threads": 2,
+        "requests": 2000,
+        "requests_per_second": 1632.0065801206204,
+        "p50_us": 865.6975001031242,
+        "p95_us": 1519.7141503904272,
+        "p99_us": 2223.9762802564655,
+        "mean_us": 1200.048223997328
+      },
+      {
+        "dataset": "digits",
+        "backend": "keras_tf_function",
+        "threads": 4,
+        "requests": 2000,
+        "requests_per_second": 1891.6568412603483,
+        "p50_us": 1939.88699993497,
+        "p95_us": 3641.1300995951015,
+        "p99_us": 5006.105870361352,
+        "mean_us": 2083.5622330114347
+      },
+      {
+        "dataset": "digits",
+        "backend": "keras_tf_function",
+        "threads": 8,
+        "requests": 2000,
+        "requests_per_second": 1942.1411467756711,
+        "p50_us": 3879.813999446924,
+        "p95_us": 7072.160750158218,
+        "p99_us": 10070.10785937382,
+        "mean_us": 4066.9701850029014
+      },
+      {
+        "dataset": "faces",
+        "backend": "numpy_original",
+        "threads": 1,
+        "requests": 2000,
+        "requests_per_second": 10336.206032023241,
+        "p50_us": 74.30149980791612,
+        "p95_us": 103.37005001019861,
+        "p99_us": 118.70152036863145,
+        "mean_us": 84.61367598829383
+      },
+      {
+        "dataset": "faces",
+        "backend": "numpy_original",
+        "threads": 2,
+        "requests": 2000,
+        "requests_per_second": 8518.890238698677,
+        "p50_us": 211.71799971853034,
+        "p95_us": 363.89144984241284,
+        "p99_us": 564.1030699825932,
+        "mean_us": 216.10737200535368
+      },
+      {
+        "dataset": "faces",
+        "backend": "numpy_original",
+        "threads": 4,
+        "requests": 2000,
+        "requests_per_second": 7810.070823895349,
+        "p50_us": 389.84249977147556,
+        "p95_us": 1017.925149972143,
+        "p99_us": 1491.4889498322736,
+        "mean_us": 491.9460530004471
+      },
+      {
+        "dataset": "faces",
+        "backend": "numpy_original",
+        "threads": 8,
+        "requests": 2000,
+        "requests_per_second": 8321.049349574889,
+        "p50_us": 692.0125001670385,
+        "p95_us": 2545.6027495238227,
+        "p99_us": 4083.2725001200743,
+        "mean_us": 896.5995120006484
+      },
+      {
+        "dataset": "faces",
+        "backend": "pytorch_eager",
+        "threads": 1,
+        "requests": 2000,
+        "requests_per_second": 3828.7958309027863,
+        "p50_us": 93.40999986306997,
+        "p95_us": 122.5581999278802,
+        "p99_us": 347.11883062300325,
+        "mean_us": 244.95583850966796
+      },
+      {
+        "dataset": "faces",
+        "backend": "pytorch_eager",
+        "threads": 2,
+        "requests": 2000,
+        "requests_per_second": 6370.28353445128,
+        "p50_us": 284.5740000338992,
+        "p95_us": 436.84915062840446,
+        "p99_us": 615.0005799281644,
+        "mean_us": 299.64854599438695
+      },
+      {
+        "dataset": "faces",
+        "backend": "pytorch_eager",
+        "threads": 4,
+        "requests": 2000,
+        "requests_per_second": 4842.508969364014,
+        "p50_us": 740.5830001516733,
+        "p95_us": 1449.2607004285671,
+        "p99_us": 2180.788699315598,
+        "mean_us": 807.9815765072454
+      },
+      {
+        "dataset": "faces",
+        "backend": "pytorch_eager",
+        "threads": 8,
+        "requests": 2000,
+        "requests_per_second": 3935.671008697505,
+        "p50_us": 1843.7484995956765,
+        "p95_us": 3739.9426995307294,
+        "p99_us": 4933.232069724908,
+        "mean_us": 2000.813896001091
+      },
+      {
+        "dataset": "faces",
+        "backend": "onnxruntime",
+        "threads": 1,
+        "requests": 2000,
+        "requests_per_second": 18983.595335684106,
+        "p50_us": 43.12499959269189,
+        "p95_us": 61.565250143758014,
+        "p99_us": 82.22026023759094,
+        "mean_us": 43.99929199644248
+      },
+      {
+        "dataset": "faces",
+        "backend": "onnxruntime",
+        "threads": 2,
+        "requests": 2000,
+        "requests_per_second": 20409.696699954613,
+        "p50_us": 24.768500225036405,
+        "p95_us": 164.0078500713571,
+        "p99_us": 460.70572959251854,
+        "mean_us": 86.0748835002596
+      },
+      {
+        "dataset": "faces",
+        "backend": "onnxruntime",
+        "threads": 4,
+        "requests": 2000,
+        "requests_per_second": 15334.992763603766,
+        "p50_us": 80.13349997781916,
+        "p95_us": 513.1408000579538,
+        "p99_us": 3169.306649933787,
+        "mean_us": 210.21803849134812
+      },
+      {
+        "dataset": "faces",
+        "backend": "onnxruntime",
+        "threads": 8,
+        "requests": 2000,
+        "requests_per_second": 4762.468366017971,
+        "p50_us": 158.9365001564147,
+        "p95_us": 2588.9156499943047,
+        "p99_us": 5398.090099988621,
+        "mean_us": 708.9505939952687
+      },
+      {
+        "dataset": "faces",
+        "backend": "keras_tf_function",
+        "threads": 1,
+        "requests": 2000,
+        "requests_per_second": 2288.353138710881,
+        "p50_us": 365.6965000118362,
+        "p95_us": 684.688299998015,
+        "p99_us": 912.6556599403556,
+        "mean_us": 419.7564090050036
+      },
+      {
+        "dataset": "faces",
+        "backend": "keras_tf_function",
+        "threads": 2,
+        "requests": 2000,
+        "requests_per_second": 1868.613344696752,
+        "p50_us": 961.8779999982507,
+        "p95_us": 1911.6559006306488,
+        "p99_us": 2683.0170499943047,
+        "mean_us": 1049.592262500482
+      },
+      {
+        "dataset": "faces",
+        "backend": "keras_tf_function",
+        "threads": 4,
+        "requests": 2000,
+        "requests_per_second": 1917.334142289071,
+        "p50_us": 1947.970999935933,
+        "p95_us": 3600.5521496917936,
+        "p99_us": 5026.657379612515,
+        "mean_us": 2062.5538799972674
+      },
+      {
+        "dataset": "faces",
+        "backend": "keras_tf_function",
+        "threads": 8,
+        "requests": 2000,
+        "requests_per_second": 1823.759829069473,
+        "p50_us": 4098.1470001497655,
+        "p95_us": 7710.452750325203,
+        "p99_us": 10348.045599539544,
+        "mean_us": 4340.085789508521
+      }
+    ]
+  },
+  "execution_status": [
+    {
+      "capability": "NumPy from-scratch network (original code, unmodified)",
+      "implemented": true,
+      "executed": true,
+      "where": "code/neural_net_*.py via nnbench.numpy_ref"
+    },
+    {
+      "capability": "PyTorch mini-batch training, configurable DataLoader",
+      "implemented": true,
+      "executed": true,
+      "where": "nnbench.torch_train"
+    },
+    {
+      "capability": "Keras training",
+      "implemented": true,
+      "executed": true,
+      "where": "nnbench.keras_model"
+    },
+    {
+      "capability": "Gradient accumulation",
+      "implemented": true,
+      "executed": true,
+      "where": "nnbench.torch_train (parity.grad_accum_8x2_vs_batch16)"
+    },
+    {
+      "capability": "Checkpoint save and resume",
+      "implemented": true,
+      "executed": true,
+      "where": "nnbench.torch_train (checkpoint_recovery)"
+    },
+    {
+      "capability": "CPU bfloat16 autocast",
+      "implemented": true,
+      "executed": true,
+      "where": "nnbench.torch_train.resolve_amp",
+      "note": "CPU reports AVX512_BF16/AMX_BF16"
+    },
+    {
+      "capability": "CUDA float16 autocast + GradScaler",
+      "implemented": true,
+      "executed": false,
+      "where": "nnbench.torch_train.resolve_amp",
+      "note": "no CUDA device detected on this host"
+    },
+    {
+      "capability": "DDP, gloo backend, 2 CPU processes",
+      "implemented": true,
+      "executed": true,
+      "where": "nnbench.ddp"
+    },
+    {
+      "capability": "DDP, NCCL backend, multi-GPU",
+      "implemented": true,
+      "executed": false,
+      "where": "nnbench.ddp.choose_backend",
+      "note": "no CUDA device detected on this host"
+    },
+    {
+      "capability": "TF MirroredStrategy (logical CPU devices)",
+      "implemented": true,
+      "executed": true,
+      "where": "nnbench.mirrored"
+    },
+    {
+      "capability": "TF MirroredStrategy on multiple GPUs",
+      "implemented": true,
+      "executed": false,
+      "where": "nnbench.mirrored.configure_devices",
+      "note": "no CUDA device detected on this host"
+    },
+    {
+      "capability": "ONNX export + ONNX Runtime inference + parity",
+      "implemented": true,
+      "executed": true,
+      "where": "nnbench.onnx_io"
+    },
+    {
+      "capability": "Single-record, batch, and concurrent inference benchmarks",
+      "implemented": true,
+      "executed": true,
+      "where": "nnbench.bench.inference"
+    }
+  ],
+  "training_summary": [
+    {
+      "dataset": "digits",
+      "framework": "numpy",
+      "variant": "original_from_scratch",
+      "runs": 3,
+      "test_accuracy_mean": 0.9023333333333333,
+      "test_accuracy_std": 0.005312459150169748,
+      "train_seconds_mean": 1.2115526773335052,
+      "train_seconds_std": 0.055102461514699365,
+      "samples_per_second_mean": 62030.7465019548
+    },
+    {
+      "dataset": "digits",
+      "framework": "pytorch",
+      "variant": "fp32",
+      "runs": 3,
+      "test_accuracy_mean": 0.9023333333333333,
+      "test_accuracy_std": 0.005312459150169748,
+      "train_seconds_mean": 3.3014118153332674,
+      "train_seconds_std": 0.18789743939311362,
+      "samples_per_second_mean": 22792.7380211632
+    },
+    {
+      "dataset": "digits",
+      "framework": "pytorch",
+      "variant": "fp32_grad_accum_x2",
+      "runs": 3,
+      "test_accuracy_mean": 0.9023333333333333,
+      "test_accuracy_std": 0.005312459150169748,
+      "train_seconds_mean": 5.168289839999791,
+      "train_seconds_std": 0.052697278772299884,
+      "samples_per_second_mean": 14513.086052206772
+    },
+    {
+      "dataset": "digits",
+      "framework": "pytorch",
+      "variant": "fp32_dataloader_workers2",
+      "runs": 3,
+      "test_accuracy_mean": 0.9023333333333333,
+      "test_accuracy_std": 0.005312459150169748,
+      "train_seconds_mean": 10.72997875133357,
+      "train_seconds_std": 0.07484024055121068,
+      "samples_per_second_mean": 6990.101376596499
+    },
+    {
+      "dataset": "digits",
+      "framework": "pytorch",
+      "variant": "bf16_autocast",
+      "runs": 3,
+      "test_accuracy_mean": 0.9026666666666667,
+      "test_accuracy_std": 0.005734883511361756,
+      "train_seconds_mean": 4.984183413666263,
+      "train_seconds_std": 0.08808653443745594,
+      "samples_per_second_mean": 15052.328887561283
+    },
+    {
+      "dataset": "digits",
+      "framework": "keras",
+      "variant": "fp32",
+      "runs": 3,
+      "test_accuracy_mean": 0.9023333333333333,
+      "test_accuracy_std": 0.005312459150169748,
+      "train_seconds_mean": 7.119237250000272,
+      "train_seconds_std": 0.11611618485123049,
+      "samples_per_second_mean": 10537.669560898197
+    },
+    {
+      "dataset": "faces",
+      "framework": "numpy",
+      "variant": "original_from_scratch",
+      "runs": 3,
+      "test_accuracy_mean": 0.9088888888888889,
+      "test_accuracy_std": 0.003142696805273565,
+      "train_seconds_mean": 1.044350967000052,
+      "train_seconds_std": 0.05168815244821606,
+      "samples_per_second_mean": 10823.153195684994
+    },
+    {
+      "dataset": "faces",
+      "framework": "pytorch",
+      "variant": "fp32",
+      "runs": 3,
+      "test_accuracy_mean": 0.9088888888888889,
+      "test_accuracy_std": 0.003142696805273565,
+      "train_seconds_mean": 1.1144082176667023,
+      "train_seconds_std": 0.016016338231726875,
+      "samples_per_second_mean": 10119.566621693279
+    },
+    {
+      "dataset": "faces",
+      "framework": "pytorch",
+      "variant": "fp32_grad_accum_x2",
+      "runs": 3,
+      "test_accuracy_mean": 0.9088888888888889,
+      "test_accuracy_std": 0.003142696805273565,
+      "train_seconds_mean": 1.7883358043333526,
+      "train_seconds_std": 0.14449915318681894,
+      "samples_per_second_mean": 6343.950503746462
+    },
+    {
+      "dataset": "faces",
+      "framework": "pytorch",
+      "variant": "fp32_dataloader_workers2",
+      "runs": 3,
+      "test_accuracy_mean": 0.9088888888888889,
+      "test_accuracy_std": 0.003142696805273565,
+      "train_seconds_mean": 3.672232988666716,
+      "train_seconds_std": 0.11640317515085746,
+      "samples_per_second_mean": 3073.4912784889275
+    },
+    {
+      "dataset": "faces",
+      "framework": "pytorch",
+      "variant": "bf16_autocast",
+      "runs": 3,
+      "test_accuracy_mean": 0.9088888888888889,
+      "test_accuracy_std": 0.003142696805273565,
+      "train_seconds_mean": 1.4110845169998356,
+      "train_seconds_std": 0.0228962258824303,
+      "samples_per_second_mean": 7992.42792110952
+    },
+    {
+      "dataset": "faces",
+      "framework": "keras",
+      "variant": "fp32",
+      "runs": 3,
+      "test_accuracy_mean": 0.9088888888888889,
+      "test_accuracy_std": 0.003142696805273565,
+      "train_seconds_mean": 3.840134770333558,
+      "train_seconds_std": 0.0778057500444908,
+      "samples_per_second_mean": 2937.28437519501
+    }
+  ],
+  "plots": [
+    "training_accuracy.png",
+    "training_time.png",
+    "inference_single_latency.png",
+    "inference_batch_throughput.png",
+    "inference_concurrency.png"
+  ]
+}

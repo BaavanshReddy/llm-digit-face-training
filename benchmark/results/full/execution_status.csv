@@ -1,0 +1,14 @@
+capability,implemented,executed,where,note
+"NumPy from-scratch network (original code, unmodified)",True,True,code/neural_net_*.py via nnbench.numpy_ref,
+"PyTorch mini-batch training, configurable DataLoader",True,True,nnbench.torch_train,
+Keras training,True,True,nnbench.keras_model,
+Gradient accumulation,True,True,nnbench.torch_train (parity.grad_accum_8x2_vs_batch16),
+Checkpoint save and resume,True,True,nnbench.torch_train (checkpoint_recovery),
+CPU bfloat16 autocast,True,True,nnbench.torch_train.resolve_amp,CPU reports AVX512_BF16/AMX_BF16
+CUDA float16 autocast + GradScaler,True,False,nnbench.torch_train.resolve_amp,no CUDA device detected on this host
+"DDP, gloo backend, 2 CPU processes",True,True,nnbench.ddp,
+"DDP, NCCL backend, multi-GPU",True,False,nnbench.ddp.choose_backend,no CUDA device detected on this host
+TF MirroredStrategy (logical CPU devices),True,True,nnbench.mirrored,
+TF MirroredStrategy on multiple GPUs,True,False,nnbench.mirrored.configure_devices,no CUDA device detected on this host
+ONNX export + ONNX Runtime inference + parity,True,True,nnbench.onnx_io,
+"Single-record, batch, and concurrent inference benchmarks",True,True,nnbench.bench.inference,
